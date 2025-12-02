@@ -10,6 +10,9 @@ import { Trophy, BookOpen, Brain, Zap, Calendar, Home, Users, Clock, Award } fro
 import Link from "next/link"
 
 export default function DashboardPage() {
+
+  const [unusedState] = useState(null)
+
   const [userStats] = useState({
     level: 12,
     xp: 2450,
