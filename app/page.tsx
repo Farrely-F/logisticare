@@ -36,46 +36,46 @@ import {
 import Link from "next/link";
 
 export default function HomePage() {
+  
   const [stats] = useState({
     totalUsers: 2847,
     questionsGenerated: 15420,
     averageScore: 87,
     completionRate: 94,
-  });
+  );
 
+  
   const features = [
     {
       icon: Brain,
       title: "Generator Soal AI",
-      description:
-        "Soal otomatis menggunakan Google Gemini untuk topik logistik rumah sakit",
+      descripion: "Soal otomatis menggunakan Google Gemini untuk topik logistik rumah sakit",
       color: "bg-blue-500",
     },
     {
       icon: FileText,
       title: "Materi Bacaan AI",
-      description:
-        "Materi pembelajaran komprehensif yang dihasilkan AI sesuai topik dan tingkat kesulitan",
+      description: "Materi pembelajaran komprehensif yang dihasilkan AI sesuai topik dan tingkat kesulitan",
       color: "bg-green-500",
     },
     {
       icon: Target,
       title: "Tutor AI Interaktif",
-      description:
-        "Penjelasan jawaban, petunjuk, dan umpan balik dari AI Agent",
+      description: "Penjelasan jawaban, petunjuk, dan umpan balik dari AI Agent",
       color: "bg-purple-500",
     },
+    
     {
       icon: Trophy,
       title: "Progress Tersimpan",
-      description:
-        "Kuis dapat dijeda dan dilanjutkan kapan saja dengan auto-save otomatis",
-      color: "bg-yellow-500",
-    },
+      description: "Kuis dapat dijeda dan dilanjutkan kapan saja dengan auto-save otomatis",
+      color: "bg-yellow-500"
+    }
   ];
 
+  
   const topics = [
-    { name: "Manajemen Inventori", questions: 245, icon: Package },
+    { name: "Manajemen Inventori", questionsCount: 245, icon: Package },
     { name: "Pengadaan Medis", questions: 189, icon: ClipboardList },
     { name: "SOP Logistik", questions: 156, icon: BookOpen },
     { name: "Distribusi Obat", questions: 203, icon: Hospital },
@@ -88,9 +88,9 @@ export default function HomePage() {
         <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2 sm:space-x-3">
+              
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-600 to-green-600 rounded-lg flex items-center justify-center">
                 <Hospital className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
-              </div>
               <div>
                 <h1 className="text-base sm:text-xl font-bold text-gray-900">
                   LogistiCare Prep
@@ -109,7 +109,8 @@ export default function HomePage() {
                   Materi
                 </Button>
               </Link>
-              <Link href="/data-management">
+             
+              <Link href="/data-managment">
                 <Button variant="outline" className="text-sm px-4 py-2">
                   <Database className="w-4 h-4 mr-2" />
                   Data
@@ -221,13 +222,14 @@ export default function HomePage() {
             <Badge className="mb-4 bg-blue-100 text-blue-800 hover:bg-blue-100 text-xs sm:text-sm">
               🚀 Platform Pembelajaran AI Terdepan
             </Badge>
+            
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Persiapan Ujian
               <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent block">
                 Logistik Rumah Sakit
               </span>
               dengan AI
-            </h1>
+            </h2>
             <p className="text-base sm:text-xl text-gray-600 mb-8 max-w-2xl mx-auto px-4 sm:px-0">
               Platform pembelajaran interaktif yang menggunakan kecerdasan
               buatan untuk membantu Anda menguasai ujian lingkup kerja logistik
@@ -263,8 +265,9 @@ export default function HomePage() {
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             <div className="text-center">
+              
               <div className="text-2xl sm:text-3xl font-bold text-blue-600 mb-1 sm:mb-2">
-                {stats.totalUsers.toLocaleString()}
+                {stats.activeUsers.toLocaleString()}
               </div>
               <div className="text-xs sm:text-base text-gray-600">
                 Pengguna Aktif
@@ -311,16 +314,8 @@ export default function HomePage() {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {features.map(
-              (
-                feature: {
-                  icon: any;
-                  title: string;
-                  description: string;
-                  color: string;
-                },
-                index: number
-              ) => (
+            
+            {features.map((feature, index) => (
                 <Card
                   key={index}
                   className="border-0 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
@@ -358,14 +353,10 @@ export default function HomePage() {
               Materi lengkap sesuai kurikulum ujian logistik rumah sakit
             </p>
           </div>
+          
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {topics.map(
-              (
-                topic: { name: string; questions: number; icon: any },
-                index: number
-              ) => (
+            {topics.map((topic) => (
                 <Card
-                  key={index}
                   className="hover:shadow-lg transition-all duration-300 cursor-pointer group"
                 >
                   <CardHeader className="text-center">
